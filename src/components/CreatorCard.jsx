@@ -1,6 +1,7 @@
 import React from "react";
 
-export default function CreatorCard({ name, URL, description, imageURL }) {
+export default function CreatorCard({ creator }) {
+  const { name, URL, description, imageURL } = creator;
   return (
     <div className="creator-card">
       <img src={imageURL} alt={`${name}'s avatar`} className="creator-image" />
