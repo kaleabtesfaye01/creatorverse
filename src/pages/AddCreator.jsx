@@ -1,6 +1,6 @@
 import React from "react";
 
-function AddCreator() {
+export default function AddCreator() {
   return (
     <div>
       <h1>Add a New Content Creator</h1>
@@ -8,5 +8,3 @@ function AddCreator() {
     </div>
   );
 }
-
-export default AddCreator;
