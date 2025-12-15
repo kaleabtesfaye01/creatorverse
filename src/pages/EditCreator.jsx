@@ -1,9 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
-import { useParams } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { supabase } from "../client";
 
 export default function EditCreator() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -50,6 +51,7 @@ export default function EditCreator() {
 
       if (error) throw error;
       alert("Creator updated successfully!");
+      navigate(-1);
     } catch (error) {
       console.error("Error updating creator:", error);
     }
@@ -59,6 +61,7 @@ export default function EditCreator() {
 
   return (
     <div>
+      <button onClick={() => navigate(-1)}>Back</button>
       <h1>Edit Content Creator</h1>
       <form onSubmit={handleSubmit}>
         <input

@@ -22,6 +22,7 @@ export default function ShowCreators() {
 
   return (
     <div>
+      <button onClick={() => navigate(-1)}>Back</button>
       <h1>Creators</h1>
       <div className="creator-list">
         {creators.length > 0 ? (

@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 import { supabase } from "../client";
 
 export default function AddCreator() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     url: "",
@@ -36,8 +38,8 @@ export default function AddCreator() {
 
       if (insertError) throw insertError;
 
-      setFormData({ name: "", url: "", description: "", imageURL: "" });
       alert("Creator added successfully!");
+      navigate(-1);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -47,6 +49,9 @@ export default function AddCreator() {
 
   return (
     <div>
+      <button onClick={() => navigate(-1)} style={{ marginBottom: "20px" }}>
+        ← Back
+      </button>
       <h1>Add a New Content Creator</h1>
       {error && <p style={{ color: "red" }}>{error}</p>}
       <form onSubmit={handleSubmit}>
