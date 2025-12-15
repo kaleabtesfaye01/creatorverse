@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { supabase } from "../client";
+import { useParams } from "react-router";
 
-export default function ViewCreator(id) {
+export default function ViewCreator() {
+  const { id } = useParams();
   const [creator, setCreator] = useState(null);
 
   useEffect(() => {
@@ -22,12 +24,13 @@ export default function ViewCreator(id) {
 
   return (
     <div>
-      {creator ? (
+      {creator ? ( // Render creator details if available
         <div>
-          <img src={creator.imageURL} alt={creator.name} />
+          <img src={creator.imageURL} alt={creator.name} />{" "}
           <h1>{creator.name}</h1>
           <p>{creator.description}</p>
           <a href={creator.URL} target="_blank" rel="noopener noreferrer">
+            {" "}
             Visit Creator's Page
           </a>
         </div>

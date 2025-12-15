@@ -10,8 +10,8 @@ function App() {
   let routes = useRoutes([
     { path: "/", element: <HomePage /> },
     { path: "/all", element: <ShowCreators /> },
-    { path: "/view", element: <ViewCreator /> },
-    { path: "/edit", element: <EditCreator /> },
+    { path: "/view/:id", element: <ViewCreator /> },
+    { path: "/edit/:id", element: <EditCreator /> },
     { path: "/new", element: <AddCreator /> },
   ]);
   return routes;
