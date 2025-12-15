@@ -32,7 +32,7 @@ The following **optional** features are implemented:
 
 Here's a walkthrough of implemented required features:
 
-![Project Demo](https://i.imgur.com/MMevuEz.gif)
+![Project Demo](/src/assets/CreatorVerse.gif)
 
 GIF created with Kap
 
